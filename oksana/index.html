@@ -34,8 +34,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 {
 document.querySelector('.tgb').addEventListener('pointerdown',e=>e.stopPropagation());
 const startEl=document.getElementById('start');
-const INTRO=3.5;
-const WAVE=[1,4,5,6,2,0,1,1,0,0,2,4,3,3,4,6,4,4,4,4,3,5,5,4,1,0,3,4,3,3,4,4,4,3,3,6,7,0,6,5,5,4,3,7,5,5,0,0];
+const INTRO=18.2;
+const WAVE=[0,1,0,3,2,2,3,3,3,4,4,3,3,2,3,2,2,4,3,3,3,4,4,4,5,4,5,3,3,4,3,3,4,4,4,4,4,6,3,5,5,4,5,7,5,5,0,0];
 const au=document.getElementById('au');
 let started=false,t0=0,lit=false,flash=0,an=null,fdata=null,bassAvg=0,bassLvl=0;
 startEl.addEventListener('click',()=>{started=true;t0=t;au.currentTime=0;
@@ -93,7 +93,7 @@ cv.addEventListener('pointerup',ev=>{drag=null;if(moved>=5)return;const [mx,my]=
   boom(mx,my,48);});
 function drawTimeline(){
   oc.font='13px '+MONO;
-  const dur=au.duration||151,ct=au.currentTime||0,k=ct/dur,blocks=" ▁▂▃▄▅▆▇█";
+  const dur=au.duration||263,ct=au.currentTime||0,k=ct/dur,blocks=" ▁▂▃▄▅▆▇█";
   oc.fillStyle=au.muted?'#8fb7d8':'#ffd36b';oc.fillText(au.muted?'[x]':'[♪]',14,TLY-7);
   const pulse=Math.min(3,bassLvl*4);
   for(let i=0;i<NB;i++){const p=(i+0.5)/NB,v=WAVE[Math.min(WAVE.length-1,Math.floor(p*WAVE.length))];const lvl=Math.min(8,v+1+(p<=k&&Math.abs(p-k)<0.04?Math.round(pulse):0));
